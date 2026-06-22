@@ -7,15 +7,15 @@ interface ConsoleProps {
 }
 
 const KIND_STYLES: Record<ConsoleLine["kind"], string> = {
-  out: "text-slate-200",
-  err: "text-rose-400",
-  system: "text-slate-500 italic",
-  action: "text-brand-400",
+  out: "text-ink",
+  err: "text-coral-600 font-semibold",
+  system: "text-ink/40 italic",
+  action: "text-brand-600 font-semibold",
 };
 
 /**
  * The output console beneath the editor. Renders `print()` output, system
- * notes, and Python tracebacks (in red). Auto-scrolls to the newest line.
+ * notes, and Python errors (in coral). Auto-scrolls to the newest line.
  */
 export function Console({ lines, onClear }: ConsoleProps) {
   const endRef = useRef<HTMLDivElement>(null);
@@ -25,24 +25,23 @@ export function Console({ lines, onClear }: ConsoleProps) {
   }, [lines]);
 
   return (
-    <div className="flex h-full flex-col bg-slate-950">
-      <div className="flex items-center justify-between border-y border-slate-800 px-4 py-1.5">
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          Output
+    <div className="flex h-full flex-col border-t-2 border-ink/5 bg-paper/80">
+      <div className="flex items-center justify-between px-4 py-2">
+        <span className="flex items-center gap-2 font-display text-sm font-extrabold text-ink/60">
+          <span className="text-base">🖥️</span> Output
         </span>
         <button
           onClick={onClear}
-          className="rounded px-2 py-0.5 text-xs text-slate-500 transition hover:bg-slate-800 hover:text-slate-300"
+          className="rounded-full px-3 py-1 text-sm font-bold text-ink/40 transition hover:bg-ink/5 hover:text-ink"
         >
           Clear
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto px-4 py-3 font-mono text-[13px] leading-relaxed">
+      <div className="flex-1 overflow-y-auto px-4 pb-3 font-mono text-[13px] leading-relaxed">
         {lines.length === 0 ? (
-          <p className="text-slate-600">
-            Output will appear here. Try{" "}
-            <code className="text-slate-400">print("hello")</code>.
+          <p className="text-ink/35">
+            Your results show up here. Try{" "}
+            <code className="rounded bg-ink/5 px-1 text-ink/60">print("hi!")</code>
           </p>
         ) : (
           lines.map((line) => (

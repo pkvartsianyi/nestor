@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,26 +12,44 @@ body,
 
 body {
   margin: 0;
+  color: #3b2f5c;
+  font-family: "Nunito", ui-rounded, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Warm cream paper with soft candy-colored light blobs for atmosphere. */
+  background-color: #fff8ee;
+  background-image:
+    radial-gradient(40rem 40rem at 8% -8%, rgba(110, 201, 255, 0.22), transparent 60%),
+    radial-gradient(38rem 38rem at 102% 4%, rgba(255, 138, 128, 0.2), transparent 60%),
+    radial-gradient(46rem 46rem at 50% 116%, rgba(192, 132, 252, 0.18), transparent 60%);
+  background-attachment: fixed;
 }
 
-/* Slim, dark scrollbars to match the IDE aesthetic. */
+/* Friendly rounded scrollbars. */
 *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
 *::-webkit-scrollbar-track {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #f0c8a0;
   border-radius: 9999px;
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #e9a978;
   background-clip: content-box;
+}
+
+@layer components {
+  /* Chunky toy button: bold, rounded, with a hard offset shadow that
+     "presses down" on click. */
+  .btn-toy {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
+      font-display font-bold text-white shadow-toy transition-all
+      active:translate-y-1 active:shadow-none disabled:cursor-not-allowed
+      disabled:opacity-50 disabled:active:translate-y-0;
+  }
 }

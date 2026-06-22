@@ -71,17 +71,17 @@ function ensurePyodide(): Promise<PyodideInterface> {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  The `hero` API exposed to Python                                          */
+/*  The `lev` API exposed to Python                                           */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Builds the JavaScript object injected into Python as `hero`. Each method
+ * Builds the JavaScript object injected into Python as `lev`. Each method
  * emits a structured action message; the Phaser scene replays them in order.
  *
  * `runId` is captured per-run so that actions are attributed to the program
  * that produced them (important if the user spams "Run").
  */
-function makeHeroApi(runId: number) {
+function makeLevApi(runId: number) {
   const emit = (action: HeroAction) => post({ type: "ACTION", id: runId, action });
 
   return {
@@ -103,7 +103,7 @@ async function runCode(id: number, code: string): Promise<void> {
   const pyodide = await ensurePyodide();
 
   // Fresh namespace per run so state never leaks between executions.
-  const namespace = pyodide.toPy({ hero: makeHeroApi(id) });
+  const namespace = pyodide.toPy({ lev: makeLevApi(id) });
 
   try {
     await pyodide.runPythonAsync(code, { globals: namespace });

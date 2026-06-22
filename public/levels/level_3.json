@@ -1,0 +1,17 @@
+{
+  "id": "conditionals",
+  "order": 3,
+  "title": "Decision Point",
+  "topic": "Conditionals & Variables",
+  "description": "Compute the path with variables and a loop. Reach the far corner.",
+  "xpReward": 200,
+  "starterCode": "# Level 3 — Conditionals\n# Commands: lev.move_forward()  lev.turn_left()  lev.turn_right()\n#           lev.turn_around()   lev.say(\"...\")    print(...)\n\nsteps_across = 7\nsteps_down = 5\n\nfor _ in range(steps_across):\n    lev.move_forward()\n\nlev.turn_right()\n\nfor _ in range(steps_down):\n    lev.move_forward()\n",
+  "gameData": {
+    "tile": 72,
+    "cols": 8,
+    "rows": 6,
+    "start": { "col": 0, "row": 0, "facing": 0 },
+    "targetX": 540,
+    "targetY": 396
+  }
+}

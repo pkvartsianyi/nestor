@@ -7,21 +7,22 @@ interface ToolbarProps {
   onRun: () => void;
   onStop: () => void;
   onReset: () => void;
+  onExit: () => void;
 }
 
 const STATUS_LABEL: Record<EngineStatus, string> = {
-  loading: "Booting Python…",
-  ready: "Ready",
+  loading: "Waking up Python…",
+  ready: "Ready to play!",
   running: "Running…",
 };
 
 const STATUS_DOT: Record<EngineStatus, string> = {
-  loading: "bg-amber-400 animate-pulse-glow",
-  ready: "bg-emerald-400",
-  running: "bg-sky-400 animate-pulse-glow",
+  loading: "bg-sunny-500 animate-pulse-glow",
+  ready: "bg-brand-500",
+  running: "bg-sky-500 animate-pulse-glow",
 };
 
-/** Top action bar for the editor panel: Run / Stop / Reset + engine status. */
+/** Top action bar for the editor panel: back / Run / Stop / Reset + status. */
 export function Toolbar({
   status,
   saving,
@@ -29,23 +30,28 @@ export function Toolbar({
   onRun,
   onStop,
   onReset,
+  onExit,
 }: ToolbarProps) {
   const running = status === "running";
   const loading = status === "loading";
 
   return (
-    <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5">
+    <div className="flex items-center justify-between gap-2 border-b-2 border-ink/5 bg-white/70 px-4 py-3">
       <div className="flex items-center gap-2.5">
-        <span className={`h-2.5 w-2.5 rounded-full ${STATUS_DOT[status]}`} />
-        <span className="text-xs font-medium text-slate-400">
+        <button
+          onClick={onExit}
+          className="rounded-full border-2 border-ink/10 bg-white px-3 py-1.5 font-display font-bold text-ink/60 transition hover:text-ink active:translate-y-0.5"
+        >
+          ← Map
+        </button>
+        <span className={`h-3 w-3 rounded-full ${STATUS_DOT[status]}`} />
+        <span className="hidden text-sm font-bold text-ink/50 sm:inline">
           {STATUS_LABEL[status]}
         </span>
-        {saving && (
-          <span className="ml-1 text-xs text-slate-500">· saving…</span>
-        )}
+        {saving && <span className="text-sm font-semibold text-ink/40">· saving…</span>}
         {completed && (
-          <span className="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-400">
-            ✓ Completed
+          <span className="rounded-full bg-brand-100 px-3 py-1 text-sm font-extrabold text-brand-600">
+            ✓ Done!
           </span>
         )}
       </div>
@@ -53,23 +59,16 @@ export function Toolbar({
       <div className="flex items-center gap-2">
         <button
           onClick={onReset}
-          className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+          className="rounded-full px-3 py-2 font-display font-bold text-ink/50 transition hover:bg-ink/5 hover:text-ink active:translate-y-0.5"
         >
-          Reset
+          ↺ Reset
         </button>
         {running ? (
-          <button
-            onClick={onStop}
-            className="rounded-md bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white shadow transition hover:bg-rose-500"
-          >
+          <button onClick={onStop} className="btn-toy bg-coral-500">
             ■ Stop
           </button>
         ) : (
-          <button
-            onClick={onRun}
-            disabled={loading}
-            className="flex items-center gap-1.5 rounded-md bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white shadow transition hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <button onClick={onRun} disabled={loading} className="btn-toy bg-brand-500 text-base">
             ▶ Run Code
           </button>
         )}

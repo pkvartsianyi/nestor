@@ -29,21 +29,24 @@ export function CodeEditor({ value, onChange, onRun }: CodeEditorProps) {
     <Editor
       height="100%"
       defaultLanguage="python"
-      theme="vs-dark"
+      theme="light"
       value={value}
       onChange={(v) => onChange(v ?? "")}
       onMount={handleMount}
       options={{
-        fontSize: 14,
-        fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+        fontSize: 15,
+        fontFamily: '"JetBrains Mono", ui-monospace, Menlo, monospace',
+        fontLigatures: true,
         minimap: { enabled: false },
         scrollBeyondLastLine: false,
         smoothScrolling: true,
         cursorBlinking: "smooth",
-        padding: { top: 16, bottom: 16 },
+        cursorSmoothCaretAnimation: "on",
+        padding: { top: 18, bottom: 18 },
         lineNumbersMinChars: 3,
         tabSize: 4,
         renderLineHighlight: "all",
+        roundedSelection: true,
         automaticLayout: true,
       }}
     />

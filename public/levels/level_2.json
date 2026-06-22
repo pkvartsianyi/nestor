@@ -1,0 +1,17 @@
+{
+  "id": "loops",
+  "order": 2,
+  "title": "Round the Bend",
+  "topic": "Loops",
+  "description": "Too far to walk by hand? Use a for-loop, then turn toward the goal.",
+  "xpReward": 150,
+  "starterCode": "# Level 2 — Loops\n# Commands: lev.move_forward()  lev.turn_left()  lev.turn_right()\n#           lev.turn_around()   lev.say(\"...\")    print(...)\n\nfor _ in range(5):\n    lev.move_forward()\n\nlev.turn_right()\n\nfor _ in range(5):\n    lev.move_forward()\n",
+  "gameData": {
+    "tile": 72,
+    "cols": 6,
+    "rows": 6,
+    "start": { "col": 0, "row": 0, "facing": 0 },
+    "targetX": 396,
+    "targetY": 396
+  }
+}

@@ -65,7 +65,7 @@ export function usePyodideWorker(): PyodideWorkerApi {
           break;
         case "ACTION":
           // Hand the command to the Phaser scene.
-          EventBus.emit("hero-action", msg.action);
+          EventBus.emit("lev-action", msg.action);
           break;
         case "ERROR":
           appendLine("err", msg.payload);

@@ -1,0 +1,17 @@
+{
+  "id": "syntax",
+  "order": 1,
+  "title": "The First Steps",
+  "topic": "Syntax & Function Calls",
+  "description": "Call functions one line at a time to walk the hero to the goal.",
+  "xpReward": 100,
+  "starterCode": "# Level 1 — Syntax\n# Commands: lev.move_forward()  lev.turn_left()  lev.turn_right()\n#           lev.turn_around()   lev.say(\"...\")    print(...)\n\nlev.say(\"Here we go!\")\n\nlev.move_forward()\nlev.move_forward()\nlev.move_forward()\nlev.move_forward()\n",
+  "gameData": {
+    "tile": 72,
+    "cols": 5,
+    "rows": 3,
+    "start": { "col": 0, "row": 1, "facing": 0 },
+    "targetX": 324,
+    "targetY": 108
+  }
+}

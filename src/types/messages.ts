@@ -10,7 +10,7 @@
 /* -------------------------------------------------------------------------- */
 
 /**
- * A single command the Python `hero` API emits. The Phaser scene consumes these
+ * A single command the Python `lev` API emits. The Phaser scene consumes these
  * one at a time and animates the character accordingly.
  */
 export type HeroAction =
